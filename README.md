@@ -10,16 +10,16 @@
 
 | 폴더 | 실습 내용 |
 |---|---|
-| labs_y1oo5b/member_management/v1 | • pymysql로 SQL을 직접 써서 회원가입, 목록, 상세, 비밀번호 수정, 탈퇴 (main.py 한 파일)<br>• bcrypt로 비밀번호 해시 저장, phone UNIQUE 위반은 409<br>• Jinja2 템플릿 화면 + JSON API<br>• 실습 과제: 이름 수정, 휴대폰 가리기, 휴대폰으로 찾기, 로그인 |
-| labs_y1oo5b/member_management/v2 | • v1과 같은 기능을 config, database, schemas, security, crud, services, routers로 나눔<br>• `Depends(get_db)`로 요청마다 연결 하나, `APIRouter`로 주소 묶기<br>• 실습 과제 로그인은 `routers/auth.py` 새 파일 |
-| labs_y1oo5b/member_management/sql | • `schema.sql`: user 테이블 SQL과 확인용 SELECT (강사 제공) |
-| labs_y1oo5b/inventory_control | • 상품 재고 관리 실무 과제 (v1 구조 그대로)<br>• 상품 코드 형식 검사, 이름 LIKE 검색, 입고, 출고(`stock = stock ± %s`), 가격 수정<br>• 409 중복, 404 없음, 400 같은 가격, 재고 부족, 재고 남은 상품 삭제<br>• `test_product.py` 53개 (강사 제공) |
-| labs_y1oo5b/fastapi_memo/lab0_start | • FastAPI 첫 서버, 템플릿 화면, 경로 매개변수 |
-| labs_y1oo5b/fastapi_memo/lab1_db | • SQLAlchemy로 memo 테이블 CRUD<br>• `reset_db.py`: 테이블 다시 만들기 (강사 제공) |
-| labs_y1oo5b/fastapi_memo/lab2_login | • passlib bcrypt 회원가입, `SessionMiddleware` 쿠키 로그인, `/me`, 로그아웃 |
-| labs_y1oo5b/fastapi_memo/lab3_memo | • 메모에 `user_id` 외래 키를 달아 내 메모만 보기, 남의 메모는 404<br>• `memos.html`에 Jinja2 for 문으로 카드 출력 |
-| labs_y1oo5b/fastapi_memo/lab4_ui | • 화면 버튼에서 fetch로 로그인, 가입, 메모 추가, 수정, 삭제, 로그아웃 |
-| labs_y1oo5b/fastapi_memo/lab5_final | • 중복 가입 400, 저장 실패 시 rollback, 로그인 안 하면 303으로 홈<br>• fetch에서 응답 코드를 보고 성공, 실패 나누기 |
+| member_management/v1 | • pymysql로 SQL을 직접 써서 회원가입, 목록, 상세, 비밀번호 수정, 탈퇴 (main.py 한 파일)<br>• bcrypt로 비밀번호 해시 저장, phone UNIQUE 위반은 409<br>• Jinja2 템플릿 화면 + JSON API<br>• 실습 과제: 이름 수정, 휴대폰 가리기, 휴대폰으로 찾기, 로그인 |
+| member_management/v2 | • v1과 같은 기능을 config, database, schemas, security, crud, services, routers로 나눔<br>• `Depends(get_db)`로 요청마다 연결 하나, `APIRouter`로 주소 묶기<br>• 실습 과제 로그인은 `routers/auth.py` 새 파일 |
+| member_management/sql | • `schema.sql`: user 테이블 SQL과 확인용 SELECT (강사 제공) |
+| inventory_control | • 상품 재고 관리 실무 과제 (v1 구조 그대로)<br>• 상품 코드 형식 검사, 이름 LIKE 검색, 입고, 출고(`stock = stock ± %s`), 가격 수정<br>• 409 중복, 404 없음, 400 같은 가격, 재고 부족, 재고 남은 상품 삭제<br>• `test_product.py` 53개 (강사 제공) |
+| fastapi_memo/lab0_start | • FastAPI 첫 서버, 템플릿 화면, 경로 매개변수 |
+| fastapi_memo/lab1_db | • SQLAlchemy로 memo 테이블 CRUD<br>• `reset_db.py`: 테이블 다시 만들기 (강사 제공) |
+| fastapi_memo/lab2_login | • passlib bcrypt 회원가입, `SessionMiddleware` 쿠키 로그인, `/me`, 로그아웃 |
+| fastapi_memo/lab3_memo | • 메모에 `user_id` 외래 키를 달아 내 메모만 보기, 남의 메모는 404<br>• `memos.html`에 Jinja2 for 문으로 카드 출력 |
+| fastapi_memo/lab4_ui | • 화면 버튼에서 fetch로 로그인, 가입, 메모 추가, 수정, 삭제, 로그아웃 |
+| fastapi_memo/lab5_final | • 중복 가입 400, 저장 실패 시 rollback, 로그인 안 하면 303으로 홈<br>• fetch에서 응답 코드를 보고 성공, 실패 나누기 |
 
 각 lab의 `check_lab.py`는 강사가 준 자동 점검 스크립트 (임시 DB `_check.db`를 만들어 씀).
 
@@ -225,21 +225,21 @@ python -m venv .venv
 $env:DB_PASSWORD = "내 MySQL root 비밀번호"   # member, inventory
 
 # 회원 관리 v1, v2 (DB와 테이블은 서버가 켜질 때 만듦)
-cd labs_y1oo5b\member_management\v1
+cd member_management\v1
 pip install -r requirements.txt
 uvicorn main:app --reload                       # http://127.0.0.1:8000
 
-cd labs_y1oo5b\member_management\v2             # 꼭 v2 폴더에서 실행 (아니면 No module named 'app')
+cd member_management\v2             # 꼭 v2 폴더에서 실행 (아니면 No module named 'app')
 uvicorn main:app --reload --port 8001
 
 # 상품 재고 관리
-cd labs_y1oo5b\inventory_control
+cd inventory_control
 pip install -r requirements.txt
 pytest test_product.py -v                       # 53개
 uvicorn main:app --reload
 
 # 메모 앱 (SQLite)
-cd labs_y1oo5b\fastapi_memo
+cd fastapi_memo
 pip install -r requirements.txt
 cd lab3_memo                                    # lab0~lab5 모두 같은 방법
 python check_lab.py                             # 자동 점검
