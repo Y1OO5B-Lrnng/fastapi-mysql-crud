@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나의 메모</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+        .memo { margin-bottom: 16px; padding: 12px 16px; border: 1px solid #ddd; border-radius: 6px; }
+        .memo-title { font-weight: bold; font-size: 1.1rem; margin: 0 0 6px; }
+        .memo-meta { color: #888; font-size: .85rem; }
+        .empty { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>나의 메모</h1>
+    <p class="memo-meta">메모 추가·수정·삭제는 아직 /docs 에서 합니다. (화면은 LAB 4)</p>
+
+    {# [STEP 4-템플릿] memos 리스트를 for 로 돌며 카드 하나씩 출력합니다. #}
+    <!-- 도전 과제: 메모 개수 표시 -->
+    <p class="memo-meta">메모 {{ memos|length }}개</p>
+    {% for memo in memos %}
+    <div class="memo">
+        <p class="memo-title">{{ memo.title }}</p>
+        <p>{{ memo.content }}</p>
+        <p class="memo-meta">#{{ memo.id }}</p>
+    </div>
+    {% else %}
+    <p class="empty">아직 메모가 없습니다.</p>
+    {% endfor %}
+</body>
+</html>

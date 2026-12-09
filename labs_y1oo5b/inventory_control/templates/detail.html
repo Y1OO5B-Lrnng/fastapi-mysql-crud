@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+{% set badge = {"품절": "out", "부족": "low", "정상": "ok"} %}
+{% set status = product.stock|stock_status %}
+
+<h2>상품 정보</h2>
+<table>
+  <tr><th>코드</th><td>{{ product.code }}</td></tr>
+  <tr><th>상품명</th><td>{{ product.name }}</td></tr>
+  <tr><th>가격</th><td>{{ product.price|won }}</td></tr>
+  <tr><th>재고</th><td>{{ product.stock }}개 <span class="badge {{ badge[status] }}">{{ status }}</span></td></tr>
+  <tr><th>재고 금액</th><td>{{ (product.price * product.stock)|won }}</td></tr>
+  <tr><th>등록일</th><td>{{ product.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+  <tr><th>최근 수정</th><td>{{ product.updated_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+</table>
+
+{# HTML form은 PUT을 보낼 수 없으므로 POST + 별도 주소 사용 #}
+<form action="/products/{{ product.id }}/price" method="post" class="inline">
+  <strong style="white-space:nowrap">가격 수정</strong>
+  <input name="price" type="number" min="0" max="10000000" placeholder="새 가격 (원)" required>
+  <button type="submit">변경</button>
+</form>
+
+<form action="/products/{{ product.id }}/stock-in" method="post" class="inline">
+  <strong style="white-space:nowrap">입고</strong>
+  <input name="quantity" type="number" min="1" max="10000" placeholder="수량" required>
+  <button type="submit">입고</button>
+</form>
+
+<form action="/products/{{ product.id }}/stock-out" method="post" class="inline">
+  <strong style="white-space:nowrap">출고</strong>
+  <input name="quantity" type="number" min="1" max="10000" placeholder="수량" required>
+  <button type="submit">출고</button>
+</form>
+
+{# HTML form은 DELETE를 보낼 수 없으므로 POST + 별도 주소 사용 #}
+<form action="/products/{{ product.id }}/delete" method="post" class="inline"
+      onsubmit="return confirm('정말 삭제하시겠습니까? 되돌릴 수 없습니다.');">
+  <strong style="white-space:nowrap">상품 삭제</strong>
+  <span class="hint" style="flex:1">재고가 0개일 때만 삭제할 수 있습니다.</span>
+  <button type="submit" class="btn-danger">삭제</button>
+</form>
+{% endblock %}

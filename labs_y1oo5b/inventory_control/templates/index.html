@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}상품 목록{% endblock %}
+
+{% block content %}
+<h2>상품 목록 ({{ products|length }}개)</h2>
+
+{# method="get" → /?q=검색어  (main.py의 page_index(q=...)로 전달) #}
+<form action="/" method="get" class="inline">
+  <input name="q" value="{{ q }}" placeholder="상품명 또는 상품 코드 검색">
+  <button type="submit">검색</button>
+  {% if q %}<a href="/">전체 보기</a>{% endif %}
+</form>
+
+{# 재고 상태별 배지 색상 #}
+{% set badge = {"품절": "out", "부족": "low", "정상": "ok"} %}
+
+{% if products %}
+<table>
+  <tr><th>코드</th><th>상품명</th><th>가격</th><th>재고</th><th>상태</th></tr>
+  {% for p in products %}
+  {% set status = p.stock|stock_status %}
+  <tr>
+    <td>{{ p.code }}</td>
+    <td><a href="/products/{{ p.id }}">{{ p.name }}</a></td>
+    <td class="num">{{ p.price|won }}</td>
+    <td class="num">{{ p.stock }}</td>
+    <td><span class="badge {{ badge[status] }}">{{ status }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% elif q %}
+<p>"{{ q }}" 검색 결과가 없습니다.</p>
+{% else %}
+<p>등록된 상품이 없습니다. <a href="/products/new">상품 등록</a>을 해 보세요.</p>
+{% endif %}
+{% endblock %}

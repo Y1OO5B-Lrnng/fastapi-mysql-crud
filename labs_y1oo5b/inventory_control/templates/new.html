@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}상품 등록{% endblock %}
+
+{% block content %}
+<h2>상품 등록</h2>
+
+{# action="/products/new" method="post" → main.py의 @app.post("/products/new") #}
+{# input의 name 속성 = 서버 함수의 Form 매개변수 이름 #}
+<form action="/products/new" method="post">
+  <label for="code">상품 코드</label>
+  <input id="code" name="code" value="{{ form.code or '' }}"
+         placeholder="KB-0001" pattern="[A-Z]{2}-[0-9]{4}" required>
+  <span class="hint">영문 대문자 2자 - 숫자 4자리 (예: KB-0001)</span>
+
+  <label for="name">상품명</label>
+  <input id="name" name="name" value="{{ form.name or '' }}" maxlength="100" required>
+
+  <div class="grid">
+    <div>
+      <label for="price">가격 (원)</label>
+      <input id="price" name="price" type="number" value="{{ form.price or '' }}" min="0" max="10000000" required>
+    </div>
+    <div>
+      <label for="stock">초기 재고 (개)</label>
+      <input id="stock" name="stock" type="number" value="{{ form.stock or 0 }}" min="0" max="100000">
+    </div>
+  </div>
+
+  <button type="submit">등록하기</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+.env
+*.pem
+.venv/
+venv/
+node_modules/
+__pycache__/
+.ipynb_checkpoints/
+.gradio/
+*.zip
+*.db
+.pytest_cache/

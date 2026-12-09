@@ -1,0 +1,10 @@
+# 검증 버전 고정 (C:\workspaces\fastapi_basic\.venv · Python 3.11.9 기준)
+# 설치: pip install -r requirements.txt
+fastapi==0.162.5
+pydantic==2.14.4
+uvicorn==0.54.0
+pymysql==1.2.4
+cryptography==50.0.2          # MySQL 8 기본 인증(caching_sha2_password) 접속용
+bcrypt==4.0.1                 # 루트 requirements(passlib 1.7.4)와 같은 버전
+python-multipart==0.0.32      # HTML <form> 데이터(Form) 처리
+jinja2==3.1.6
