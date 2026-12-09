@@ -21,7 +21,6 @@
 | fastapi_memo/lab4_ui | • 화면 버튼에서 fetch로 로그인, 가입, 메모 추가, 수정, 삭제, 로그아웃 |
 | fastapi_memo/lab5_final | • 중복 가입 400, 저장 실패 시 rollback, 로그인 안 하면 303으로 홈<br>• fetch에서 응답 코드를 보고 성공, 실패 나누기 |
 
-각 lab의 `check_lab.py`는 강사가 준 자동 점검 스크립트 (임시 DB `_check.db`를 만들어 씀).
 
 ### 폴더 사이 관계
 
